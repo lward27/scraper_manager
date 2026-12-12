@@ -73,7 +73,8 @@ All configuration values are validated immediately after `Config.from_env()` ret
 ## Local Run
 
 ```bash
-pip install -r requirements.txt
+python3.11 -m pip install --require-hashes -r requirements.lock
+python3.11 -m pip install --no-deps -e ./src
 python -m scraper_manager
 ```
 
