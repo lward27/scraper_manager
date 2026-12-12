@@ -12,8 +12,8 @@ setup(
     packages=find_packages(),
     python_requires='>=3.11',
     install_requires=[
-        'aiohttp>=3.9.0',
-        'aio-pika>=9.4.1',
-        'certifi>=2023.7.22',
+        'aiohttp==3.14.5',
+        'aio-pika==10.2.3',
+        'certifi==2026.11.20',
     ],
 )

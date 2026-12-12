@@ -52,7 +52,7 @@ class RabbitMQClient:
         self,
         routing_key: str,
         payload: dict,
-        expiration_ms: Optional[int] = None,
+        expiration_seconds: Optional[float] = None,
         headers: Optional[dict] = None,
     ) -> None:
         if self.channel is None:
@@ -62,7 +62,7 @@ class RabbitMQClient:
             body=json.dumps(payload).encode("utf-8"),
             delivery_mode=aio_pika.DeliveryMode.PERSISTENT,
             content_type="application/json",
-            expiration=expiration_ms,
+            expiration=expiration_seconds,
             headers=headers or {},
         )
 
@@ -75,7 +75,7 @@ class RabbitMQClient:
         await self._publish(
             self.config.queue.retry_queue,
             payload,
-            expiration_ms=max(1, int(delay_seconds * 1000)),
+            expiration_seconds=max(0.001, float(delay_seconds)),
             headers={"retry_error": error},
         )
 
